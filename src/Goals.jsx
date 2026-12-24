@@ -1,8 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function Goals() {
-  const [goals, setGoals] = useState([])
+  const [goals, setGoals] = useState(() => {
+    const saved = localStorage.getItem('focusflow-goals')
+    return saved ? JSON.parse(saved) : []
+  })
   const [text, setText] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('focusflow-goals', JSON.stringify(goals))
+  }, [goals])
 
   function addGoal() {
     if (text.trim() === '') return

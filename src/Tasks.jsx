@@ -1,9 +1,16 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function Tasks() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(() => {
+    const saved = localStorage.getItem('focusflow-tasks')
+    return saved ? JSON.parse(saved) : []
+  })
   const [name, setName] = useState('')
   const [minutes, setMinutes] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('focusflow-tasks', JSON.stringify(tasks))
+  }, [tasks])
 
   function addTask() {
     const mins = Number(minutes)
