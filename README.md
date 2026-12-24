@@ -8,7 +8,7 @@ A productivity tracker that tracks daily activities, goals and time spent on tas
 
 - [x] Pomodoro timer (start, pause, reset)
 - [x] Goal tracking
-- [ ] Task and time tracking
+- [x] Task and time tracking
 - [ ] Daily productivity reports
 
 ## Run locally
